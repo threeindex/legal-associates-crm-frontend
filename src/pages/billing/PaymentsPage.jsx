@@ -73,7 +73,7 @@ export default function PaymentsPage() {
           </>
         }
       />
-      <div className='mb-6 grid gap-4 lg:grid-cols-3'>
+      <div className='mb-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 [&>*:last-child:nth-child(odd)]:col-span-2 lg:[&>*:last-child:nth-child(odd)]:col-span-1'>
         <StatCard label='Collected in period' value={formatINR(total)} hint={`${rows.length} payment(s)`} icon={Banknote} tone='success' />
         <StatCard label='Collected this month' value={formatINR(thisMonth)} icon={CalendarDays} tone='info' />
         <StatCard label='Open invoices' value={open.length} hint={`${formatINR(open.reduce((s, i) => s + i.outstanding, 0))} outstanding`} icon={Wallet} tone='warning' to='/billing/invoices' />

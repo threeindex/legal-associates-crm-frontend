@@ -117,7 +117,7 @@ export default function TaxReportsPage() {
       <QueryBoundary query={query}>
         {() => (
           <div className='space-y-8'>
-            <div className='grid gap-4 sm:grid-cols-2 xl:grid-cols-4'>
+            <div className='grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4'>
               <StatCard label='Filings due' value={overall.total} icon={FileCheck} />
               <StatCard label='Filed on time' value={`${pct(overall.onTime, overall.total)}%`} hint={`${overall.onTime} of ${overall.total}`} icon={CircleCheck} tone='success' />
               <StatCard label='Filed late' value={overall.late} icon={Clock} tone='warning' />

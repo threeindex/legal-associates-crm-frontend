@@ -69,12 +69,12 @@ export default function SplitWorkspace({
           onNavigate={onBreadcrumbNavigate}
           right={
             rail || breadcrumbRight ? (
-            <div className='flex items-center gap-2'>
+            <div className='flex flex-nowrap items-center gap-1.5 sm:gap-2'>
               {rail ? (
                 <button
                   type='button'
                   onClick={() => setMobileOpen(true)}
-                  className='inline-flex h-8 items-center gap-1.5 rounded-full border border-line-strong bg-white px-3 text-xs font-semibold text-ink shadow-xs transition-colors hover:bg-slate-50 lg:hidden'
+                  className='inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border border-line-strong bg-white px-3 text-xs font-semibold text-ink shadow-xs transition-colors hover:bg-slate-50 lg:hidden'
                 >
                   <PanelLeft size={14} className='text-brand-700' />
                   <span>{railTitle}</span>
@@ -198,7 +198,7 @@ export function RailMeta({ label, value, hidden = false, className }) {
   return (
     <div className={cn('min-w-0', className)}>
       <dt className='text-xs font-medium text-ink-muted'>{label}</dt>
-      <dd className='mt-0.5 break-words text-sm font-medium text-ink'>
+      <dd className='mt-0.5 break-all text-sm font-medium leading-snug text-ink'>
         {value === undefined || value === null || value === '' ? <span className='font-normal text-ink-faint'>—</span> : value}
       </dd>
     </div>

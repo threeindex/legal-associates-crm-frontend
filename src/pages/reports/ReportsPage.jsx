@@ -118,7 +118,7 @@ export default function ReportsPage() {
             <div className='space-y-8'>
               {tab === 'receivables' ? (
                 <>
-                  <div className='grid gap-4 sm:grid-cols-3'>
+                  <div className='grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 [&>*:last-child:nth-child(odd)]:col-span-2 sm:[&>*:last-child:nth-child(odd)]:col-span-1'>
                     <StatCard label='Outstanding' value={formatINR(totalOpen)} icon={Banknote} tone='info' />
                     <StatCard label='Late' value={formatINR(totalOpen - (receivables.buckets[0]?.value || 0))} hint='Past the due date' icon={Banknote} tone='danger' />
                     <StatCard label='Clients with a balance' value={receivables.byClient.length} icon={Users} tone='warning' />

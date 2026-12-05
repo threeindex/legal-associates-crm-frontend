@@ -55,7 +55,7 @@ export default function ReferralDetailPage() {
                 ) : null
               }
             />
-            <div className='mb-6 grid gap-4 sm:grid-cols-3'>
+            <div className='mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 [&>*:last-child:nth-child(odd)]:col-span-2 sm:[&>*:last-child:nth-child(odd)]:col-span-1'>
               <StatCard label='Clients referred' value={referred.length} icon={Users} />
               <StatCard label='Active clients' value={referred.filter((c) => c.status === 'Active').length} icon={Users} tone='success' />
               {auth.can('billing.invoices.view') ? <StatCard label='Billed to referred clients' value={formatINR(revenue)} hint='Issued invoices, including tax' icon={Receipt} tone='info' /> : null}

@@ -100,7 +100,7 @@ export default function LegalReportsPage() {
           if (tab === 'documents') {
             return (
               <div className='space-y-8'>
-                <div className='grid gap-4 sm:grid-cols-3'>
+                <div className='grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 [&>*:last-child:nth-child(odd)]:col-span-2 sm:[&>*:last-child:nth-child(odd)]:col-span-1'>
                   <StatCard label='Documents' value={view.docs.length} icon={FileText} />
                   <StatCard label='Open drafts' value={view.docs.filter((d) => ['Draft', 'Under Review'].includes(d.status)).length} tone='warning' icon={FileText} />
                   <StatCard label='Final' value={view.docs.filter((d) => d.status === 'Final').length} tone='success' icon={FileText} />
@@ -141,7 +141,7 @@ export default function LegalReportsPage() {
             const count = (s) => view.renewals.filter((r) => r.derived === s).length;
             return (
               <div className='space-y-8'>
-                <div className='grid gap-4 sm:grid-cols-2 xl:grid-cols-4'>
+                <div className='grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4'>
                   <StatCard label='Overdue' value={count('Overdue')} tone='danger' icon={BellRing} />
                   <StatCard label='Due soon' value={count('Due Soon')} tone='warning' icon={BellRing} />
                   <StatCard label='Upcoming' value={count('Upcoming')} icon={BellRing} />
@@ -171,7 +171,7 @@ export default function LegalReportsPage() {
           const docOfFee = (f) => query.data.docs.find((d) => d.id === f.documentId);
           return (
             <div className='space-y-8'>
-              <div className='grid gap-4 sm:grid-cols-3'>
+              <div className='grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 [&>*:last-child:nth-child(odd)]:col-span-2 sm:[&>*:last-child:nth-child(odd)]:col-span-1'>
                 <StatCard label='Fees recorded' value={formatINR(recorded)} icon={Banknote} />
                 <StatCard label='Collected' value={formatINR(collected)} tone='success' icon={Banknote} />
                 <StatCard label='Waiting to be collected' value={formatINR(recorded - collected)} tone='warning' icon={Banknote} />

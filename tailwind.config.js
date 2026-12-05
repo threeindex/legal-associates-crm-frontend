@@ -7,6 +7,7 @@ export default {
         sans: [
           'Inter Variable',
           'Inter',
+          'Noto Serif Gujarati',
           '-apple-system',
           'BlinkMacSystemFont',
           'Segoe UI',
@@ -15,6 +16,7 @@ export default {
           'Arial',
           'sans-serif',
         ],
+        gujarati: ['Noto Serif Gujarati', 'Inter Variable', 'Inter', 'serif'],
       },
       colors: {
         brand: {

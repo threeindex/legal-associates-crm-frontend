@@ -285,7 +285,7 @@ export default function RenewalsPage() {
         subtitle='Agreements with renewal dates, follow up notes, and client message drafts.'
         breadcrumbs={[{ label: 'Legal', to: '/legal' }, { label: 'Renewals' }]}
       />
-      <div data-tour-id='renewals-kpis' className='mb-5 grid gap-3.5 sm:grid-cols-2 xl:grid-cols-4'>
+      <div data-tour-id='renewals-kpis' className='mb-5 grid grid-cols-2 gap-3 sm:gap-3.5 xl:grid-cols-4'>
         <StatCard label='Overdue' value={count('Overdue')} icon={BellRing} tone={count('Overdue') ? 'danger' : 'success'} active={kpiFilter === 'Overdue'} onClick={() => toggleKpi('Overdue')} />
         <StatCard label='Due soon' value={count('Due Soon')} hint={`Within ${windowDays} days`} icon={CalendarClock} tone='warning' active={kpiFilter === 'Due Soon'} onClick={() => toggleKpi('Due Soon')} />
         <StatCard label='Snoozed' value={count('Snoozed')} icon={Clock} tone='violet' active={kpiFilter === 'Snoozed'} onClick={() => toggleKpi('Snoozed')} />

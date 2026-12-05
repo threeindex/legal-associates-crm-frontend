@@ -109,7 +109,7 @@ export default function AgreementFeesPage() {
         breadcrumbs={[{ label: 'Billing', to: '/billing/invoices' }, { label: 'Agreement Fees' }]}
         actions={<PeriodSelect value={period} onChange={setPeriod} />}
       />
-      <div className='mb-5 grid gap-3.5 sm:grid-cols-3'>
+      <div className='mb-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-3.5 [&>*:last-child:nth-child(odd)]:col-span-2 sm:[&>*:last-child:nth-child(odd)]:col-span-1'>
         <StatCard label='Recorded' value={formatINR(recorded)} hint={`${rows.length} fee(s)`} icon={Wallet} active={statusKpi === ''} onClick={() => setStatusKpi('')} />
         <StatCard label='Collected' value={formatINR(collected)} icon={Banknote} tone='success' active={statusKpi === 'Collected'} onClick={() => toggleStatusKpi('Collected')} />
         <StatCard label='Waiting to be collected' value={formatINR(recorded - collected)} hint={`${rows.filter((f) => f.status === 'Recorded').length} fee(s)`} icon={Hourglass} tone='warning' active={statusKpi === 'Recorded'} onClick={() => toggleStatusKpi('Recorded')} />

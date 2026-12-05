@@ -102,7 +102,7 @@ export default function GettingStartedCard({ dashboard }) {
           {items.map((item) => (
             <li
               key={item.id}
-              className='flex flex-wrap items-start gap-3 rounded-xl border border-line bg-slate-50/60 px-3 py-2.5'
+              className={`grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 gap-y-2 rounded-xl border border-line px-3 py-2.5 sm:grid-cols-[auto_minmax(0,1fr)_auto] ${item.done ? 'bg-white' : 'bg-slate-50/60'}`}
               data-testid={`getting-started-item-${item.id}`}
             >
               <span className='mt-0.5 text-brand-600'>
@@ -112,13 +112,15 @@ export default function GettingStartedCard({ dashboard }) {
                 <p className={`text-sm font-semibold ${item.done ? 'text-ink-muted line-through' : 'text-ink'}`}>
                   {pick(locale, item.title)}
                 </p>
-                <p className='mt-0.5 text-xs text-ink-muted'>{pick(locale, item.hint)}</p>
+                {/* Phones: a finished step collapses to its title so the open steps stand out. */}
+                <p className={`mt-0.5 text-xs text-ink-muted ${item.done ? 'hidden sm:block' : ''}`}>{pick(locale, item.hint)}</p>
               </div>
-              <div className='flex flex-wrap gap-1.5'>
+              {/* Phones: actions sit under the text (full width) instead of squeezing it. */}
+              <div className={`col-start-2 flex flex-wrap gap-1.5 sm:col-start-3 sm:row-start-1 ${item.done ? 'hidden sm:flex' : ''}`}>
                 {item.to ? (
                   <Link
                     to={item.to}
-                    className='rounded-lg border border-line bg-white px-2.5 py-1 text-xs font-semibold text-ink hover:bg-slate-50'
+                    className='rounded-lg border border-line bg-white px-3 py-1.5 text-xs font-semibold text-ink hover:bg-slate-50 sm:px-2.5 sm:py-1'
                   >
                     {pick(locale, CHECKLIST_INTRO.open)}
                   </Link>
@@ -126,7 +128,7 @@ export default function GettingStartedCard({ dashboard }) {
                 {item.tourId && tour ? (
                   <button
                     type='button'
-                    className='rounded-lg bg-brand-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-brand-700'
+                    className='rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-700 sm:px-2.5 sm:py-1'
                     onClick={() => tour.startTour(item.tourId)}
                     data-testid={`getting-started-tour-${item.id}`}
                   >
@@ -135,7 +137,7 @@ export default function GettingStartedCard({ dashboard }) {
                 ) : item.helpSlug ? (
                   <Link
                     to={`/help/${item.helpSlug}`}
-                    className='rounded-lg bg-brand-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-brand-700'
+                    className='rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-700 sm:px-2.5 sm:py-1'
                   >
                     {pick(locale, CHECKLIST_INTRO.showMe)}
                   </Link>

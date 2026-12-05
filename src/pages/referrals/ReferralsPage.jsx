@@ -63,7 +63,7 @@ export default function ReferralsPage() {
           ) : null
         }
       />
-      <div className='mb-6 grid gap-4 sm:grid-cols-3'>
+      <div className='mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 [&>*:last-child:nth-child(odd)]:col-span-2 sm:[&>*:last-child:nth-child(odd)]:col-span-1'>
         <StatCard label='Referral sources' value={rows.filter((r) => r.status === 'Active').length} hint='Active' icon={Handshake} />
         <StatCard label='Referred clients' value={Object.values(counts).reduce((a, b) => a + b, 0)} hint='Across all sources' icon={Users} tone='info' />
         <StatCard label='Top source' value={top ? top.name : 'None'} hint={top ? `${counts[top.id] || 0} clients` : undefined} icon={Trophy} tone='warning' />

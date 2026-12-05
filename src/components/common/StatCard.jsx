@@ -19,7 +19,7 @@ export default function StatCard({ label, value, hint, icon: Icon, tone = 'brand
   const body = (
     <div
       className={cn(
-        'h-full rounded-card border bg-white p-3 shadow-card transition-all sm:p-4',
+        '@container h-full rounded-card border bg-white p-3 shadow-card transition-all sm:p-4',
         active ? 'border-brand ring-2 ring-brand/15' : 'border-line',
         interactive && 'cursor-pointer hover:border-brand-300 hover:shadow-pop active:scale-[0.99]',
         className
@@ -30,20 +30,24 @@ export default function StatCard({ label, value, hint, icon: Icon, tone = 'brand
         to a different number of lines in each card, so putting them below the number keeps the
         icon, number and label start aligned across every card in a row at any screen width.
       */}
-      <div className='flex h-full flex-col text-left sm:hidden'>
-        <div className='flex h-7 items-center justify-between'>
+      <div className='flex h-full flex-col text-left sm:hidden @[17rem]:flex-row @[17rem]:items-center @[17rem]:gap-3'>
+        <div className='flex h-7 items-center justify-between @[17rem]:h-auto @[17rem]:order-first'>
           {Icon ? (
-            <span className={cn('inline-flex h-7 w-7 items-center justify-center rounded-lg', ICON_TONES[tone])}>
-              <Icon size={14} />
+            <span className={cn('inline-flex h-7 w-7 items-center justify-center rounded-lg @[17rem]:h-10 @[17rem]:w-10 @[17rem]:rounded-xl', ICON_TONES[tone])}>
+              <Icon size={14} className='@[17rem]:size-5' />
             </span>
           ) : (
             <span />
           )}
-          {interactive ? <ChevronRight size={15} className='text-ink-faint' aria-hidden='true' /> : null}
+          {interactive ? <ChevronRight size={15} className='text-ink-faint @[17rem]:hidden' aria-hidden='true' /> : null}
         </div>
-        <p className={cn(valueClass, 'mt-2.5', String(value).length > 9 ? 'text-lg' : 'text-xl')}>{value}</p>
+        {/* Wide card (e.g. the odd one spanning the row): one compact line instead of a tall block. */}
+        <div className='min-w-0 @[17rem]:flex-1'>
+        <p title={typeof value === 'string' ? value : undefined} className={cn(valueClass, 'mt-2.5 truncate @[17rem]:mt-0', String(value).length > 9 ? 'text-lg' : 'text-xl')}>{value}</p>
         <p className='mt-1.5 text-xs font-semibold leading-tight text-ink-soft'>{label}</p>
-        {hint ? <p className='mt-0.5 text-[11px] leading-tight text-ink-muted'>{hint}</p> : null}
+          {hint ? <p className='mt-0.5 text-[11px] leading-tight text-ink-muted'>{hint}</p> : null}
+        </div>
+        {interactive ? <ChevronRight size={16} className='hidden shrink-0 text-ink-faint @[17rem]:block' aria-hidden='true' /> : null}
       </div>
 
       {/* Tablet and desktop: label, number and hint on the left, icon on the right. */}

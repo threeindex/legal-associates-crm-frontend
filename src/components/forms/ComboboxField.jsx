@@ -126,6 +126,7 @@ export default function ComboboxField({
                 key={CREATE}
                 type='button'
                 role='option'
+                data-create='true'
                 aria-selected={isActive}
                 onMouseDown={(e) => e.preventDefault()}
                 onMouseEnter={() => setActive(index)}

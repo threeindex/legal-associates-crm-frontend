@@ -116,9 +116,7 @@ export default function SettingsLayout() {
       railWidth='lg:w-[260px]'
       bodyClassName='p-4 sm:p-6'
     >
-      <div className='mx-auto max-w-6xl'>
-        <Outlet />
-      </div>
+      <Outlet />
     </SplitWorkspace>
   );
 }

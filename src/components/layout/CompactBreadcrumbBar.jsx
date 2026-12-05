@@ -24,13 +24,17 @@ export default function CompactBreadcrumbBar({ breadcrumbs = [], homeTo = '/', o
   return (
     <div
       className={cn(
-        'no-print flex min-h-11 shrink-0 flex-wrap items-center justify-between gap-2 border-b border-line bg-white px-3.5 py-1.5 sm:px-5',
+        'no-print flex min-h-11 shrink-0 items-center justify-between gap-2 border-b border-line bg-white px-3.5 py-1.5 sm:px-5',
         pushed && !right && !recordName && 'max-lg:hidden',
         pushed && !recordName && 'max-lg:justify-end',
         className
       )}
     >
-      {recordName ? <p className='min-w-0 flex-1 break-words text-[15px] font-bold leading-tight tracking-tight text-ink lg:hidden'>{recordName}</p> : null}
+      {recordName ? (
+        <p className='min-w-0 flex-1 truncate keep-clip text-[15px] font-bold leading-tight tracking-tight text-ink lg:hidden'>
+          {recordName}
+        </p>
+      ) : null}
       <nav aria-label='Breadcrumb' className={cn('flex min-w-0 flex-1 items-center gap-1.5 overflow-hidden text-[13px] text-ink-muted', pushed && 'max-lg:hidden')}>
         {homeTo ? (
           <>
@@ -74,7 +78,11 @@ export default function CompactBreadcrumbBar({ breadcrumbs = [], homeTo = '/', o
           );
         })}
       </nav>
-      {right ? <div className='flex min-w-0 max-w-full flex-wrap items-center justify-end gap-1.5 sm:gap-2'>{right}</div> : null}
+      {right ? (
+        <div className='no-scrollbar flex min-w-0 max-w-[min(100%,22rem)] shrink-0 items-center justify-end gap-1.5 overflow-x-auto overflow-y-hidden overscroll-x-contain sm:max-w-none sm:gap-2 sm:overflow-visible'>
+          {right}
+        </div>
+      ) : null}
     </div>
   );
 }

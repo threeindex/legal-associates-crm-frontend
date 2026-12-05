@@ -9,12 +9,27 @@ export default function App() {
       <AuthProvider>
         <AppRoutes />
         <Toaster
-          position='top-right'
-          richColors
+          position='bottom-left'
+          theme='dark'
           closeButton
-          offset={{ top: 'calc(var(--topbar-h) + var(--safe-top) + 0.5rem)', right: '1rem', left: '1rem' }}
-          mobileOffset={{ top: 'calc(var(--topbar-h) + var(--safe-top) + 0.5rem)', right: '0.75rem', left: '0.75rem' }}
-          toastOptions={{ style: { fontFamily: 'inherit' } }}
+          offset={{ bottom: '1rem', left: '1rem', right: '1rem' }}
+          mobileOffset={{
+            bottom: 'calc(var(--bottom-nav-h) + var(--safe-bottom) + 0.75rem)',
+            left: '0.75rem',
+            right: '0.75rem',
+          }}
+          toastOptions={{
+            classNames: {
+              toast: 'lacrm-toast',
+              title: 'lacrm-toast__title',
+              description: 'lacrm-toast__description',
+              success: 'lacrm-toast--success',
+              error: 'lacrm-toast--error',
+              warning: 'lacrm-toast--warning',
+              info: 'lacrm-toast--info',
+              closeButton: 'lacrm-toast__close',
+            },
+          }}
         />
       </AuthProvider>
     </BrowserRouter>

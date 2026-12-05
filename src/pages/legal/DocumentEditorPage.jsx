@@ -169,7 +169,7 @@ function EditorBody({ doc }) {
         ]}
         onBreadcrumbNavigate={() => confirmLeave()}
         breadcrumbRight={
-          <div className='flex flex-wrap items-center justify-end gap-1.5 sm:gap-2'>
+          <div className='flex flex-nowrap items-center justify-end gap-1.5 sm:gap-2'>
             {dirty ? (
               <Badge tone='warning' className='hidden sm:inline-flex'>
                 Unsaved changes

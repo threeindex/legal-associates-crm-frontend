@@ -143,7 +143,7 @@ export default function ClientDetailPage() {
             </RailSection>
 
             <RailSection title='Tax & Compliance'>
-              <dl className='grid grid-cols-2 gap-x-3 gap-y-2.5'>
+              <dl className='space-y-2.5'>
                 <RailMeta label='PAN' value={client.pan} />
                 <RailMeta label='GSTIN' value={client.gstin} />
               </dl>

@@ -21,8 +21,8 @@ function ProfileForm({ settings }) {
     attempt(() => settingsRepository.updateSection('profile', { ...values, stateCode: stateCodeOf(values.state) }, 'Updated organisation profile.'), 'Organisation profile saved', 'Shown on quotations and invoices from now on.');
 
   return (
-    <form onSubmit={handleSubmit(submit)} className='grid items-start gap-6 2xl:grid-cols-2' noValidate>
-      <Note tone='info' className='2xl:col-span-2'>These details print on quotations and invoices. The state decides whether GST is split into CGST and SGST or charged as IGST.</Note>
+    <form onSubmit={handleSubmit(submit)} className='grid items-start gap-6 xl:grid-cols-2' noValidate>
+      <Note tone='info' className='xl:col-span-2'>These details print on quotations and invoices. The state decides whether GST is split into CGST and SGST or charged as IGST.</Note>
       {/* Left column stacks Organisation + Tax registration so the shorter cards do not
           leave a gap under Organisation while the taller Address card fills the row. */}
       <div className='grid items-start gap-6'>
@@ -54,7 +54,7 @@ function ProfileForm({ settings }) {
           <FormField control={control} name='email' type='email' label='Email' required className='sm:col-span-2' />
         </CardBody>
       </Card>
-      <div className='flex justify-end gap-2 2xl:col-span-2'>
+      <div className='flex justify-end gap-2 xl:col-span-2'>
         <Button variant='secondary' onClick={() => reset(profile)} disabled={!formState.isDirty}>
           Discard changes
         </Button>

@@ -1,4 +1,4 @@
-import { AlertTriangle, CircleCheck, Eye, EyeOff, FileText, Loader2, Scale, ShieldCheck, Users } from 'lucide-react';
+import { AlertTriangle, ArrowRight, CircleCheck, Eye, EyeOff, FileText, Loader2, Lock, Scale, ShieldCheck, Users } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useForm, useWatch } from 'react-hook-form';
@@ -131,23 +131,28 @@ function AuthShell({ title, subtitle, children, wide = false }) {
       </aside>
 
       <div className='flex min-h-dvh flex-col bg-navy lg:bg-canvas'>
-        {/* Mobile hero. The form sheet rises over its bottom edge. */}
+        {/* Mobile hero: app icon, name and the screen title, centred like a native app. */}
         <header
-          className='relative overflow-hidden bg-gradient-to-br from-navy via-navy-800 to-brand-900 px-5 pb-12 text-white sm:px-10 sm:pb-14 lg:hidden'
-          style={{ paddingTop: 'calc(var(--safe-top, 0px) + 1.5rem)' }}
+          className='relative overflow-hidden bg-gradient-to-br from-navy via-navy-800 to-brand-900 px-6 pb-14 text-center text-white sm:pb-16 lg:hidden'
+          style={{ paddingTop: 'calc(var(--safe-top, 0px) + 2.5rem)' }}
         >
           <div className='pointer-events-none absolute inset-0' style={GRID_PATTERN} />
           <Glow />
-          <div className='relative mx-auto w-full max-w-md'>
-            <BrandMark dark product subtitle='Practice management' />
-            <h1 className='mt-8 text-[28px] font-bold leading-tight tracking-tight sm:text-3xl'>
-              {title}
-            </h1>
-            <p className='mt-1.5 text-sm leading-relaxed text-slate-300'>{subtitle}</p>
+          <div className='relative mx-auto flex w-full max-w-md flex-col items-center'>
+            <span className='inline-flex h-16 w-16 items-center justify-center rounded-[20px] bg-brand text-white shadow-lg shadow-brand/40 ring-1 ring-white/20'>
+              <svg viewBox='0 0 24 24' width='32' height='32' fill='none' stroke='currentColor' strokeWidth='1.8' strokeLinecap='round' strokeLinejoin='round' aria-hidden='true'>
+                <path d='M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z' />
+              </svg>
+            </span>
+            <p className='mt-3 text-sm font-semibold tracking-wide text-slate-200'>Legal Associates</p>
+            <h1 className='mt-6 text-[26px] font-bold leading-tight tracking-tight sm:text-3xl'>{title}</h1>
+            <p className='mx-auto mt-1.5 max-w-xs text-sm leading-relaxed text-slate-300'>{subtitle}</p>
           </div>
         </header>
 
-        <main className='relative -mt-6 flex flex-1 flex-col rounded-t-[28px] bg-canvas px-4 pt-6 sm:px-10 lg:mt-0 lg:items-center lg:justify-center lg:rounded-none lg:px-10 lg:py-12'>
+        <main className='relative -mt-7 flex flex-1 flex-col rounded-t-[28px] bg-white px-5 pt-7 shadow-[0_-8px_30px_rgba(15,23,42,0.18)] sm:px-10 lg:mt-0 lg:items-center lg:justify-center lg:rounded-none lg:bg-canvas lg:px-10 lg:py-12 lg:shadow-none'>
+          {/* Grab-handle cue that this is a sheet over the hero. */}
+          <span aria-hidden='true' className='absolute left-1/2 top-2.5 h-1 w-10 -translate-x-1/2 rounded-full bg-slate-200 lg:hidden' />
           <div className={`mx-auto w-full flex-1 lg:flex-none ${wide ? 'max-w-xl' : 'max-w-md'}`}>
             <div className='hidden lg:block'>
               <h1 className='text-[32px] font-bold leading-tight tracking-tight text-ink'>
@@ -158,10 +163,11 @@ function AuthShell({ title, subtitle, children, wide = false }) {
             <div className='lg:mt-8'>{children}</div>
           </div>
           <p
-            className='mx-auto w-full max-w-md py-6 text-center text-xs text-ink-faint lg:hidden'
-            style={{ paddingBottom: 'calc(var(--safe-bottom, 0px) + 1.5rem)' }}
+            className='mx-auto flex w-full max-w-md items-center justify-center gap-1.5 pt-8 text-center text-xs text-ink-faint lg:hidden'
+            style={{ paddingBottom: 'calc(var(--safe-bottom, 0px) + 1.25rem)' }}
           >
-            Legal Associates CRM
+            <Lock size={12} aria-hidden='true' />
+            Secure sign in · Legal Associates CRM
           </p>
         </main>
       </div>
@@ -190,6 +196,7 @@ export function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [formError, setFormError] = useState('');
   const [remembered] = useState(getRememberedSignIn);
+  const [capsLock, setCapsLock] = useState(false);
   const {
     control,
     handleSubmit,
@@ -235,7 +242,6 @@ export function LoginPage() {
         return;
       }
       const user = res?.user;
-      toast.success(`Signed in as ${user?.name || values.email}`);
       const from = location.state?.from;
       navigate(user?.type === 'platform' ? '/platform' : from && from !== '/login' ? from : '/', {
         replace: true,
@@ -249,15 +255,28 @@ export function LoginPage() {
   const resetMessage = location.state?.resetSuccess;
 
   return (
-    <AuthShell title='Sign in' subtitle='Enter your email and password to continue.'>
+    <AuthShell
+      title={remembered.email ? 'Welcome back' : 'Sign in'}
+      subtitle={remembered.email ? 'Enter your password to continue.' : 'Enter your email and password to continue.'}
+    >
       <form
         data-testid='login-form'
         onSubmit={handleSubmit(onSubmit)}
-        className='space-y-5 rounded-card border border-line bg-white p-5 shadow-card sm:p-7'
+        // Flat on the mobile sheet (no box inside a box); a card from the tablet size up.
+        className='space-y-5 sm:rounded-card sm:border sm:border-line sm:bg-white sm:p-7 sm:shadow-card'
         noValidate
       >
-        <div className='flex justify-center sm:justify-start'>
-          <Segmented testIdPrefix='login-portal' options={PORTALS} value={portal} onChange={onPortalChange} />
+        <div role='group' aria-label='Sign in to'>
+          <Segmented
+            testIdPrefix='login-portal'
+            options={PORTALS}
+            value={portal}
+            onChange={onPortalChange}
+            className='grid w-full grid-cols-2 bg-slate-100 sm:inline-flex sm:w-auto sm:bg-white [&>button]:py-2 [&>button]:text-[13px]'
+          />
+          {portal === 'platform' ? (
+            <p className='mt-2 text-xs text-ink-muted'>For the platform team that manages organisations.</p>
+          ) : null}
         </div>
         {resetMessage ? (
           <Note tone='success' title='Password updated'>
@@ -277,37 +296,56 @@ export function LoginPage() {
           placeholder='you@example.com'
           autoComplete='username'
           inputMode='email'
-          inputClassName='h-11 text-base md:h-11 md:text-sm'
+          autoCapitalize='none'
+          autoCorrect='off'
+          spellCheck={false}
+          enterKeyHint='next'
+          inputClassName='h-12 rounded-xl text-base md:h-11 md:text-sm'
           testId='login-email'
         />
-        <FormField
-          control={control}
-          name='password'
-          type={showPassword ? 'text' : 'password'}
-          label='Password'
-          placeholder='Enter your password'
-          autoComplete='current-password'
-          inputClassName='h-11 pr-11 text-base md:h-11 md:text-sm'
-          suffix={<PasswordToggleButton show={showPassword} onToggle={() => setShowPassword((v) => !v)} />}
-          testId='login-password'
-        />
+        <div>
+          <FormField
+            control={control}
+            name='password'
+            type={showPassword ? 'text' : 'password'}
+            label='Password'
+            action={
+              <Link to='/forgot-password' data-testid='login-forgot' className='text-[13px] font-semibold text-brand-700 hover:underline'>
+                Forgot password?
+              </Link>
+            }
+            placeholder='Enter your password'
+            autoComplete='current-password'
+            enterKeyHint='go'
+            // Returning users land straight on the password.
+            autoFocus={!!remembered.email}
+            onKeyUp={(e) => setCapsLock(!!e.getModifierState?.('CapsLock'))}
+            inputClassName='h-12 rounded-xl pr-11 text-base md:h-11 md:text-sm'
+            suffix={<PasswordToggleButton show={showPassword} onToggle={() => setShowPassword((v) => !v)} />}
+            testId='login-password'
+          />
+          {capsLock ? (
+            <p role='status' data-testid='login-capslock' className='mt-1.5 flex items-center gap-1.5 text-xs font-medium text-warning-700'>
+              <AlertTriangle size={13} aria-hidden='true' /> Caps Lock is on
+            </p>
+          ) : null}
+        </div>
         <Button
           type='submit'
           size='lg'
           loading={isSubmitting}
-          className='h-12 w-full text-base sm:h-11 sm:text-[15px]'
+          className='h-12 w-full rounded-xl text-base shadow-md shadow-brand/25 sm:h-11 sm:text-[15px]'
           data-testid='login-submit'
         >
           Sign in
+          {!isSubmitting ? <ArrowRight size={18} aria-hidden='true' /> : null}
         </Button>
-        <div className='flex flex-col items-center justify-between gap-3 border-t border-line pt-4 text-sm sm:flex-row'>
-          <Link to='/forgot-password' data-testid='login-forgot' className='font-semibold text-brand-700 hover:underline'>
-            Forgot password
-          </Link>
+        <p className='text-center text-sm text-ink-muted'>
+          First time here?{' '}
           <Link to='/first-login' data-testid='login-first-time' className='font-semibold text-brand-700 hover:underline'>
-            First time signing in
+            Set up your password
           </Link>
-        </div>
+        </p>
       </form>
     </AuthShell>
   );
@@ -607,7 +645,6 @@ export function FirstLoginPage() {
         refreshToken: res.refreshToken,
         user: res.user,
       });
-      toast.success(`Welcome, ${user?.name || 'there'}`);
       navigate(user?.type === 'platform' ? '/platform' : '/', { replace: true });
     } catch (error) {
       const message = applyRepoError(error, setError);

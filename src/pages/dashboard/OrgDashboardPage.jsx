@@ -87,7 +87,7 @@ export default function OrgDashboardPage() {
                 {showBilling ? <StatCard label='Outstanding' value={formatINR(outstanding)} hint={`${lateInvoiceCount} invoice(s) past due`} icon={Banknote} tone={lateInvoiceCount ? 'danger' : 'info'} to='/billing/invoices' /> : null}
               </div>
 
-              <div className='grid gap-6 xl:grid-cols-2'>
+              <div className='grid items-start gap-6 xl:grid-cols-2'>
                 {showLegal ? (
                   <Card>
                     <CardHeader title='Renewals' description='Legal documents that need a decision.' actions={<Button variant='ghost' size='sm' to='/legal/renewals'>View all</Button>} />

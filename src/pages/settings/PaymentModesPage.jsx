@@ -1,5 +1,5 @@
 import { Plus } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import PageHeader from '@/components/common/PageHeader';
 import Button from '@/components/common/Button';
 import { Card, CardBody, CardHeader } from '@/components/common/Card';
@@ -14,18 +14,34 @@ import { attempt } from '@/utils/actions';
 const slug = (name) => name.trim().toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
 
 function Body({ settings }) {
-  const modes = settings.paymentModes || [];
+  // Local copy so a toggle shows at once, and the next toggle builds on it instead of on the
+  // last server response (two quick toggles used to overwrite each other).
+  const [modes, setModes] = useState(() => settings.paymentModes || []);
+  const [saving, setSaving] = useState(false);
   const [name, setName] = useState('');
   const [error, setError] = useState('');
+  const [listError, setListError] = useState('');
 
-  const save = (next, message) => attempt(() => settingsRepository.replaceSection('paymentModes', next, message), 'Payment modes saved');
+  useEffect(() => {
+    if (!saving) setModes(settings.paymentModes || []);
+  }, [settings.paymentModes]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const save = async (next, message) => {
+    const previous = modes;
+    setModes(next);
+    setSaving(true);
+    const res = await attempt(() => settingsRepository.replaceSection('paymentModes', next, message), 'Payment modes saved');
+    if (!res.ok) setModes(previous);
+    setSaving(false);
+    return res;
+  };
 
   const toggle = (mode, enabled) => {
     if (!enabled && modes.filter((m) => m.enabled).length === 1) {
-      setError('At least one payment mode must stay enabled.');
+      setListError('At least one payment mode must stay enabled.');
       return;
     }
-    setError('');
+    setListError('');
     save(modes.map((m) => (m.id === mode.id ? { ...m, enabled } : m)), `${enabled ? 'Enabled' : 'Disabled'} payment mode ${mode.name}.`);
   };
 
@@ -35,6 +51,7 @@ function Body({ settings }) {
     const id = slug(trimmed);
     if (!id || modes.some((m) => m.id === id || m.name.toLowerCase() === trimmed.toLowerCase())) return setError('A payment mode with this name already exists.');
     setError('');
+    setListError('');
     const res = await save([...modes, { id, name: trimmed, enabled: true }], `Added payment mode ${trimmed}.`);
     if (res.ok) setName('');
   };
@@ -53,9 +70,14 @@ function Body({ settings }) {
                 <p className='font-medium text-ink'>{m.name}</p>
                 <p className='text-xs text-ink-muted'>{m.enabled ? 'Available when recording fees' : 'Not offered for new fees'}</p>
               </div>
-              <Toggle id={`mode-${m.id}`} checked={m.enabled} onChange={(v) => toggle(m, v)} label={m.enabled ? 'Enabled' : 'Disabled'} />
+              <Toggle id={`mode-${m.id}`} checked={m.enabled} disabled={saving} onChange={(v) => toggle(m, v)} label={m.enabled ? 'Enabled' : 'Disabled'} />
             </div>
           ))}
+          {listError ? (
+            <p role='alert' data-testid='payment-mode-guard' className='pt-3 text-sm font-medium text-danger-600'>
+              {listError}
+            </p>
+          ) : null}
         </CardBody>
       </Card>
       <Card>
@@ -65,7 +87,7 @@ function Body({ settings }) {
             <Field label='Name' htmlFor='new-mode' error={error} className='min-w-60 flex-1'>
               <TextInput id='new-mode' data-testid='new-mode' value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && add()} invalid={!!error} placeholder='Cheque' />
             </Field>
-            <Button data-testid='payment-mode-add' icon={Plus} onClick={add}>
+            <Button data-testid='payment-mode-add' icon={Plus} onClick={add} disabled={saving}>
               Add mode
             </Button>
           </div>

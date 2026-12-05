@@ -1,4 +1,4 @@
-import { Copy, Lock, Plus, ShieldCheck, Trash2 } from 'lucide-react';
+import { Copy, Plus, ShieldCheck, Trash2 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -16,6 +16,7 @@ import ConfirmDialog from '@/components/dialogs/ConfirmDialog';
 import { FormField, applyRepoError } from '@/components/forms/FormKit';
 import { Select } from '@/components/forms/Select';
 import { Field } from '@/components/forms/Inputs';
+import { Checkbox } from '@/components/ui/checkbox';
 import { ORG_NAV } from '@/components/navigation/navConfig';
 import { useQuery } from '@/hooks/useQuery';
 import { useLookups } from '@/hooks/useLookups';
@@ -138,15 +139,10 @@ function Matrix({ registry, selected, onToggle, onToggleRow, disabled }) {
               return (
                 <div key={r.resource} className='flex flex-wrap items-center gap-x-6 gap-y-2 bg-white px-4 py-3'>
                   <label className='flex w-56 cursor-pointer items-center gap-2.5 text-sm font-semibold text-ink'>
-                    <input
-                      type='checkbox'
-                      checked={all}
-                      ref={(el) => {
-                        if (el) el.indeterminate = some && !all;
-                      }}
+                    <Checkbox
+                      checked={all ? true : some ? 'indeterminate' : false}
                       disabled={disabled}
-                      onChange={() => onToggleRow(keys, !all)}
-                      className='h-4 w-4 rounded border-line-strong accent-brand'
+                      onCheckedChange={() => onToggleRow(keys, !all)}
                     />
                     {r.label}
                   </label>
@@ -154,8 +150,19 @@ function Matrix({ registry, selected, onToggle, onToggleRow, disabled }) {
                     {r.actions.map((a) => {
                       const key = `${r.resource}.${a}`;
                       return (
-                        <label key={key} className={cn('flex cursor-pointer items-center gap-1.5 text-[13px]', SENSITIVE.includes(a) ? 'text-warning-700' : 'text-ink-soft')}>
-                          <input type='checkbox' checked={selected.has(key)} disabled={disabled} onChange={() => onToggle(key)} className='h-3.5 w-3.5 rounded border-line-strong accent-brand' />
+                        <label
+                          key={key}
+                          className={cn(
+                            'flex cursor-pointer items-center gap-1.5 text-[13px]',
+                            SENSITIVE.includes(a) ? 'text-warning-700' : 'text-ink-soft'
+                          )}
+                        >
+                          <Checkbox
+                            checked={selected.has(key)}
+                            disabled={disabled}
+                            onCheckedChange={() => onToggle(key)}
+                            className='size-3.5'
+                          />
                           {a.replace('_', ' ')}
                         </label>
                       );
@@ -303,9 +310,7 @@ function RoleEditor({ role, registry, userCount, onDuplicate, onRemoved }) {
       <CardBody className='space-y-5'>
         {locked ? (
           <Note tone='info' title='Always full access'>
-            <span className='inline-flex items-center gap-1.5'>
-              <Lock size={14} /> Organisation Admin cannot be reduced. Duplicate it to create a lighter admin role.
-            </span>
+            Organisation Admin cannot be reduced. Duplicate it to create a lighter admin role.
           </Note>
         ) : null}
         <div className='max-w-sm'>

@@ -339,8 +339,9 @@ export default function LegalEditor({
               fill ? 'shrink-0' : 'sticky top-[var(--topbar-h)] z-10'
             )}
           >
-            <div className='flex items-start gap-1 px-2.5 py-1.5 sm:px-3'>
-              <div className='no-scrollbar flex min-w-0 flex-1 flex-nowrap items-center gap-0.5 overflow-x-auto sm:flex-wrap sm:overflow-visible'>
+            <div className='flex items-center gap-1 px-2.5 py-1.5 sm:px-3'>
+              {/* overflow-y-hidden: overflow-x-auto alone makes overflow-y compute to auto and creates a nested vertical scroll on mobile. */}
+              <div className='no-scrollbar flex min-w-0 flex-1 flex-nowrap items-center gap-0.5 overflow-x-auto overflow-y-hidden overscroll-x-contain sm:flex-wrap sm:overflow-visible'>
                 <ToolButton
                   icon={Undo2}
                   label='Undo'
