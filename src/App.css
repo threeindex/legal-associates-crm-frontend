@@ -1,0 +1,411 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource/noto-serif-gujarati/400.css';
+@import '@fontsource/noto-serif-gujarati/700.css';
+
+@config "../tailwind.config.js";
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/* The app is light-only. Tailwind's default dark: variant follows the OS theme, which made the
+   shadcn dark:bg-input/30 classes grey out every field. Make dark: apply only under a .dark class. */
+@custom-variant dark (&:is(.dark *));
+
+/* shadcn/ui theme bridge. The shadcn primitives read these tokens; the values are the
+   existing palette from tailwind.config.js, so primitives match the current design. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  color-scheme: light;
+  /* Layout dimension & PWA safe-area tokens */
+  --topbar-h: 3.5rem;
+  --bottom-nav-h: 4.25rem;
+  --sidebar-w: 16.5rem;
+  --sidebar-w-collapsed: 4.5rem;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  /* 0.5rem keeps Tailwind's own scale: sm 4px, md 6px, lg 8px, xl 12px. */
+  --radius: 0.5rem;
+  --background: #ffffff;
+  --foreground: #0e1b2b;
+  --card: #ffffff;
+  --card-foreground: #0e1b2b;
+  --popover: #ffffff;
+  --popover-foreground: #0e1b2b;
+  --primary: #1967db;
+  --primary-foreground: #ffffff;
+  --secondary: #ffffff;
+  --secondary-foreground: #0e1b2b;
+  --muted: #f7f9fc;
+  --muted-foreground: #6a7686;
+  --accent: #f0f6ff;
+  --accent-foreground: #174ea1;
+  --destructive: #d1293d;
+  --border: #e3e8ef;
+  --input: #cbd3df;
+  --ring: #1967db;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    sans-serif;
+  background: #f7f9fc;
+  color: #0e1b2b;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+@media (display-mode: standalone) {
+  html,
+  body {
+    overscroll-behavior-y: none;
+  }
+}
+
+h1,
+h2,
+h3,
+h4 {
+  letter-spacing: -0.015em;
+}
+
+button,
+[role='button'],
+input[type='button'],
+input[type='submit'],
+input[type='reset'] {
+  cursor: pointer;
+}
+
+button:disabled,
+[role='button']:disabled,
+button[disabled] {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid #1967db;
+  outline-offset: 2px;
+}
+
+/* Text fields show their own two-tone focus (brand border + soft brand ring) instead of the
+   square outline. This rule is unlayered, so it must exclude fields explicitly or it would
+   beat Tailwind's focus:outline-none utilities. */
+input:not([type='checkbox']):not([type='radio']):not([type='range']):focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+}
+
+::selection {
+  background: #bdd5fa;
+}
+
+/* Grid children may shrink below their content width, so a wide table scrolls inside its own card instead of stretching the page. */
+@layer base {
+  .grid > * {
+    min-width: 0;
+  }
+}
+
+/* Fluid page gutters: about 16px on phones, 24px at 1024, 32px at 1440, 40px from 1900 up. */
+.page-gutter {
+  padding-inline: clamp(1rem, 0.5rem + 1.6vw, 2.5rem);
+}
+.page-main {
+  padding-inline: clamp(1rem, 0.5rem + 1.6vw, 2.5rem);
+  padding-top: clamp(1rem, 0.75rem + 1vw, 2.25rem);
+  padding-bottom: calc(var(--bottom-nav-h) + var(--safe-bottom) + 1.25rem);
+}
+@media (min-width: 1024px) {
+  .page-main {
+    padding-bottom: clamp(1.25rem, 0.8rem + 1.1vw, 2.25rem);
+  }
+}
+/* Content fills the space beside the sidebar. Only very wide screens are capped. */
+.page-shell {
+  width: 100%;
+  max-width: 2400px;
+  margin-inline: auto;
+}
+
+/* Safe-area & touch utilities */
+.safe-top {
+  padding-top: var(--safe-top);
+}
+.safe-bottom {
+  padding-bottom: var(--safe-bottom);
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Sidebar expand: text that appears is held back until the width has mostly settled, then fades in.
+   The layout sets data-sidebar-animating only for a moment after the toggle is pressed, so
+   opening a department group later is not delayed. */
+@keyframes sidebar-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+[data-sidebar-animating] .sidebar-fade {
+  animation: sidebar-fade-in 0.2s ease-out 0.12s both;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-sidebar-animating] .sidebar-fade {
+    animation: none;
+  }
+}
+
+/* Page tour: soft entrance after the screen has settled */
+@keyframes page-tour-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes page-tour-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes page-tour-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.page-tour-backdrop {
+  opacity: 0;
+}
+.page-tour-card {
+  opacity: 0;
+}
+.page-tour-root[data-entered='true'] .page-tour-backdrop {
+  animation: page-tour-backdrop-in 0.55s ease-out both;
+}
+.page-tour-root[data-entered='true'] .page-tour-card {
+  animation: page-tour-card-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+.page-tour-root[data-entered='true'] .page-tour-spotlight {
+  animation: page-tour-backdrop-in 0.55s ease-out 0.08s both;
+}
+.page-tour-step {
+  animation: page-tour-step-in 0.28s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-tour-backdrop,
+  .page-tour-card,
+  .page-tour-spotlight {
+    opacity: 1;
+  }
+  .page-tour-root[data-entered='true'] .page-tour-backdrop,
+  .page-tour-root[data-entered='true'] .page-tour-card,
+  .page-tour-root[data-entered='true'] .page-tour-spotlight,
+  .page-tour-step {
+    animation: none;
+  }
+}
+
+/* Subtle scrollbars matching the border token */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #e3e8ef transparent;
+}
+*::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: #e3e8ef;
+  border-radius: 9999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background-color: #cbd3df;
+}
+
+/* Phones and tablets: hide scrollbars entirely. Content still scrolls by touch, swipe and trackpad. */
+@media (max-width: 1023px) {
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+/*
+  Phones and tablets: never show "..." for cut-off text. Truncated and line-clamped text wraps
+  onto as many lines as it needs, so people can read the full name, title or hint.
+  Add `keep-clip` to the few spots that must stay on one line (tab-bar labels, form-control
+  values, calendar chips).
+*/
+@media (max-width: 1023px) {
+  .truncate:not(.keep-clip) {
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .line-clamp-1,
+  .line-clamp-2,
+  .line-clamp-3 {
+    display: block;
+    overflow: visible;
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+  }
+}
+
+/* Tiptap editor surface */
+.legal-editor .ProseMirror {
+  min-height: 520px;
+  padding: 28px 24px;
+  outline: none;
+  font-family: Georgia, 'Noto Serif Gujarati', 'Times New Roman', serif;
+  font-size: 15px;
+  line-height: 1.75;
+  color: #111827;
+}
+@media (min-width: 640px) {
+  .legal-editor .ProseMirror {
+    padding: 44px 52px;
+  }
+}
+.legal-editor .ProseMirror p {
+  margin: 0 0 0.9em;
+}
+.legal-editor .ProseMirror h1 {
+  font-size: 1.6em;
+  text-align: center;
+  font-weight: 700;
+  margin: 0 0 1em;
+}
+.legal-editor .ProseMirror h2 {
+  font-size: 1.2em;
+  font-weight: 700;
+  margin: 1.2em 0 0.6em;
+}
+.legal-editor .ProseMirror ul {
+  list-style: disc;
+  padding-left: 1.5em;
+  margin-bottom: 0.9em;
+}
+.legal-editor .ProseMirror ol {
+  list-style: decimal;
+  padding-left: 1.5em;
+  margin-bottom: 0.9em;
+}
+.legal-editor .ProseMirror table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-bottom: 1em;
+}
+.legal-editor .ProseMirror th,
+.legal-editor .ProseMirror td {
+  border: 1px solid #cbd3df;
+  padding: 6px 10px;
+  vertical-align: top;
+}
+.legal-editor .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #98a2b0;
+  pointer-events: none;
+  height: 0;
+}
+.merge-field {
+  background: #e2edfd;
+  color: #174ea1;
+  border-radius: 6px;
+  padding: 1px 6px;
+  font-family: 'Inter Variable', sans-serif;
+  font-size: 0.85em;
+  font-weight: 500;
+}
+
+.watermark-draft {
+  position: relative;
+}
+.watermark-draft::after {
+  content: 'DRAFT';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 120px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: rgba(209, 41, 61, 0.1);
+  transform: rotate(-24deg);
+  pointer-events: none;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
